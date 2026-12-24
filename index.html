@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 19th Birthday, Ishu! 🎉</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-gold antialiased selection:bg-amber-400/30 selection:text-amber-100">
+
+  <!-- Opening Surprise Overlay -->
+  <div id="intro-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-700">
+    <div class="intro-bg absolute inset-0"></div>
+    <div class="relative z-10 max-w-md w-full text-center glass-card rounded-3xl p-8 sm:p-10 border border-white/15 shadow-2xl">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-widest uppercase text-amber-300 mb-5">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span>Special Delivery • 24 Dec</span>
+      </div>
+
+      <div class="gift-box-wrap mx-auto mb-6">
+        <div class="gift-pulse"></div>
+        <button id="open-surprise-btn" type="button" class="gift-orb relative z-10 w-24 h-24 rounded-2xl flex items-center justify-center text-4xl shadow-xl cursor-pointer transition-transform duration-300 hover:scale-110 active:scale-95" aria-label="Open Birthday Surprise">
+          🎁
+        </button>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-2">
+        Hey <span class="friend-name-display accent-text">Ishu</span>!
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base mb-7 leading-relaxed">
+        Level <span class="font-bold text-white">19</span> unlock ho gaya hai! Tap karke apna birthday surprise kholo.
+      </p>
+
+      <button id="open-surprise-cta" type="button" class="btn-primary w-full py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+        <i data-lucide="party-popper" class="w-5 h-5"></i>
+        <span>Open Your 19th Surprise</span>
+      </button>
+      <p class="text-xs text-slate-400 mt-4">Sound on for the birthday tune 🎵</p>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-slate-950/70 border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <a href="#hero" class="flex items-center gap-2 font-extrabold text-white tracking-tight shrink-0">
+        <span class="w-8 h-8 rounded-lg accent-bg flex items-center justify-center text-slate-950 font-black text-sm shadow">19</span>
+        <span class="hidden sm:inline text-sm">Level 19 Unlocked</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-300">
+        <a href="#cake-section" class="hover:text-white transition-colors">19 Candles</a>
+        <a href="#wishes-section" class="hover:text-white transition-colors">19 Wishes</a>
+        <a href="#scratch-section" class="hover:text-white transition-colors">Gift Card</a>
+        <a href="#letter-section" class="hover:text-white transition-colors">Note</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="music-toggle-btn" type="button" class="nav-icon-btn" title="Play / Pause Birthday Tune" aria-label="Toggle Birthday Music">
+          <i id="music-icon" data-lucide="volume-x" class="w-4 h-4"></i>
+          <span class="hidden sm:inline text-xs font-semibold" id="music-label">Tune</span>
+        </button>
+
+        <button id="nav-confetti-btn" type="button" class="nav-icon-btn" title="Launch Confetti" aria-label="Launch Confetti">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+          <span class="hidden sm:inline text-xs font-semibold">Party</span>
+        </button>
+
+        <button id="open-customize-btn" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span>Personalize</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pb-20">
+    <!-- Hero Section -->
+    <section id="hero" class="relative overflow-hidden">
+      <div class="hero-banner-container relative max-w-5xl mx-auto px-4 pt-6 sm:pt-10">
+        <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl min-h-[420px] sm:min-h-[480px] flex items-center justify-center">
+          <img src="assets/hero-bg.png" alt="19th Birthday Festive Background" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="hero-scrim absolute inset-0"></div>
+
+          <div class="relative z-10 text-center px-5 py-12 max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/60 backdrop-blur-md border border-white/15 text-xs font-bold tracking-widest uppercase accent-text mb-5">
+              <span>🎂</span>
+              <span>Level 19 Unlocked • Last Teen Year</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight mb-4 drop-shadow-lg">
+              Happy 19th Birthday,<br />
+              <span class="friend-name-display accent-gradient-text">Ishu</span>!
+            </h1>
+
+            <p class="text-slate-200 text-sm sm:text-lg max-w-xl mx-auto mb-8 leading-relaxed">
+              19 saal ka ho gaya bhai! Aaj ka din tera hai — full masti, zero tension, aur aane wala saal ekdum legendary ho.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <a href="#cake-section" class="btn-primary px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2">
+                <i data-lucide="flame" class="w-4 h-4"></i>
+                <span>Blow 19 Candles</span>
+              </a>
+              <button id="hero-confetti-btn" type="button" class="btn-glass px-5 py-3 rounded-xl font-bold text-sm text-white flex items-center gap-2 cursor-pointer">
+                <i data-lucide="party-popper" class="w-4 h-4 text-amber-300"></i>
+                <span>Blast Confetti</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 19 Years Milestone Stats -->
+      <div class="max-w-5xl mx-auto px-4 mt-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          <div class="stat-card glass-card rounded-2xl p-4 sm:p-5 text-center border border-white/10">
+            <div class="text-2xl sm:text-3xl font-black accent-text" data-count="19">19</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-1">Awesome Years</div>
+          </div>
+          <div class="stat-card glass-card rounded-2xl p-4 sm:p-5 text-center border border-white/10">
+            <div class="text-2xl sm:text-3xl font-black text-white" data-count="228">228</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-1">Months of Memories</div>
+          </div>
+          <div class="stat-card glass-card rounded-2xl p-4 sm:p-5 text-center border border-white/10">
+            <div class="text-2xl sm:text-3xl font-black accent-text" data-count="6940">6,940</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-1">Days on Earth</div>
+          </div>
+          <div class="stat-card glass-card rounded-2xl p-4 sm:p-5 text-center border border-white/10">
+            <div class="text-2xl sm:text-3xl font-black text-white">∞</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-1">Dostii Forever</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 19-Candle Birthday Cake Section -->
+    <section id="cake-section" class="max-w-5xl mx-auto px-4 mt-14 sm:mt-20 scroll-mt-20">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 border border-white/10 relative overflow-hidden">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest accent-text">Make A Wish</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1.5">Blow Out All 19 Candles 🎂</h2>
+          <p class="text-slate-300 text-sm mt-2">
+            Har candle pe tap/click karke bujhao, ya neeche button dabake ek saath sab bujha do aur wish maango!
+          </p>
+        </div>
+
+        <!-- Candle Counter Pill -->
+        <div class="flex justify-center mb-6">
+          <div id="candle-status-pill" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm font-semibold text-amber-200">
+            <span id="candles-left-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="candle-status-text">19 of 19 candles burning</span>
+          </div>
+        </div>
+
+        <!-- Interactive Cake Stage -->
+        <div class="cake-stage mx-auto max-w-lg pt-6 pb-4">
+          <!-- Top Row: 9 Candles -->
+          <div id="candles-row-top" class="candles-row candles-row-top" aria-label="Top tier candles"></div>
+
+          <!-- Top Cake Tier -->
+          <div class="cake-tier cake-tier-top mx-auto">
+            <div class="cake-icing"></div>
+            <div class="cake-badge-19">19</div>
+          </div>
+
+          <!-- Bottom Row: 10 Candles -->
+          <div id="candles-row-bottom" class="candles-row candles-row-bottom" aria-label="Bottom tier candles"></div>
+
+          <!-- Bottom Cake Tier -->
+          <div class="cake-tier cake-tier-bottom mx-auto">
+            <div class="cake-icing"></div>
+            <div class="cake-dots">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <!-- Cake Stand Plate -->
+          <div class="cake-plate mx-auto"></div>
+        </div>
+
+        <!-- Wish Granted Message (Hidden until all 19 candles out) -->
+        <div id="wish-granted-banner" class="hidden mt-6 max-w-md mx-auto rounded-2xl p-4 text-center bg-emerald-500/15 border border-emerald-400/30 text-emerald-200">
+          <p class="font-bold text-base">✨ Wish Locked In! ✨</p>
+          <p class="text-xs sm:text-sm text-emerald-100/90 mt-1">
+            Saari 19 candles bujh gayi! Jo bhi wish maangi hai, woh is saal zaroor poori ho!
+          </p>
+        </div>
+
+        <!-- Cake Controls -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-8">
+          <button id="blow-all-btn" type="button" class="btn-primary px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 cursor-pointer">
+            <i data-lucide="wind" class="w-4 h-4"></i>
+            <span>Blow Out All 19 Candles</span>
+          </button>
+          <button id="relight-btn" type="button" class="btn-secondary px-5 py-3 rounded-xl font-bold text-sm flex items-center gap-2 cursor-pointer">
+            <i data-lucide="flame" class="w-4 h-4"></i>
+            <span>Relight Candles</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 19 Wishes Interactive Deck -->
+    <section id="wishes-section" class="max-w-5xl mx-auto px-4 mt-14 sm:mt-20 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest accent-text">19 Saal • 19 Wishes</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">19 Wishes For Your 19th Year</h2>
+          <p class="text-slate-400 text-sm mt-1">Kisi bhi card pe tap karo ya random wish draw karo.</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span id="wishes-opened-counter" class="text-xs font-semibold text-slate-300 bg-white/5 border border-white/10 px-3 py-2 rounded-lg">0 / 19 Opened</span>
+          <button id="random-wish-btn" type="button" class="btn-primary px-4 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="shuffle" class="w-4 h-4"></i>
+            <span>Open Random</span>
+          </button>
+          <button id="reveal-all-wishes-btn" type="button" class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer">
+            Reveal All
+          </button>
+        </div>
+      </div>
+
+      <div id="wishes-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Populated dynamically by script.js -->
+      </div>
+    </section>
+
+    <!-- Interactive Scratch-Off Gift Card & Personal Note -->
+    <section id="scratch-section" class="max-w-5xl mx-auto px-4 mt-14 sm:mt-20 scroll-mt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Scratch Card -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest accent-text">Birthday Coupon</span>
+            <h2 class="text-2xl font-extrabold text-white mt-1">Scratch For Your Gift 🎟️</h2>
+            <p class="text-slate-400 text-sm mt-1 mb-6">Mouse ya finger se neeche gold card ko scratch karo!</p>
+          </div>
+
+          <div class="scratch-wrapper relative rounded-2xl overflow-hidden border border-amber-400/30 shadow-xl select-none mx-auto w-full max-w-md h-48">
+            <!-- Underneath Prize -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+              <span class="text-3xl mb-2">🍕🎉</span>
+              <p class="text-xs uppercase tracking-widest font-bold accent-text mb-1">Official Birthday Voucher</p>
+              <p id="gift-prize-display" class="text-lg sm:text-xl font-extrabold text-white leading-snug">
+                1 Full Party Treat (Pizza / Chai-Samosa) On Me!
+              </p>
+              <p class="text-xs text-slate-400 mt-2">Valid anytime • Redeem with <span class="sender-name-display font-semibold text-slate-200">Raj</span></p>
+            </div>
+            <!-- Scratchable Foil Canvas -->
+            <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full cursor-crosshair touch-none"></canvas>
+          </div>
+
+          <div class="flex items-center justify-between mt-5">
+            <span id="scratch-status" class="text-xs font-semibold text-slate-400">Scratch to reveal your surprise</span>
+            <button id="reset-scratch-btn" type="button" class="btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+              Reset Card
+            </button>
+          </div>
+        </div>
+
+        <!-- Personal Birthday Note -->
+        <div id="letter-section" class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 flex flex-col justify-between scroll-mt-20">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-widest accent-text">Dil Se Ek Note</span>
+              <span class="text-xl">💌</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-white mb-4">
+              To <span class="friend-name-display accent-text">Ishu</span>,
+            </h2>
+            <p id="custom-message-display" class="text-slate-200 text-sm sm:text-base leading-relaxed whitespace-pre-line">Happy 19th Birthday bhai! 🎉
+
+18 se 19 ka safar mast raha, aur ab tera last teen year shuru ho gaya hai — isko full yaadgaar banana hai. Hamesha aise hi khush reh, apne goals todta ja, aur party udhaar mat rakhna!
+
+Always got your back. Have the best day ever!</p>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs text-slate-400">With lots of wishes,</p>
+              <p class="text-base font-extrabold text-white">— <span class="sender-name-display">Raj</span></p>
+            </div>
+            <button id="copy-link-btn" type="button" class="btn-secondary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              <span>Copy Share Link</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8 text-center px-4">
+    <p class="text-xs text-slate-400">
+      Made with ❤️ for <span class="friend-name-display text-slate-200 font-semibold">Ishu</span>'s 19th Birthday by <span class="sender-name-display text-slate-200 font-semibold">Raj</span>
+    </p>
+  </footer>
+
+  <!-- Personalize Modal -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-card w-full max-w-lg rounded-3xl border border-white/15 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 accent-text"></i>
+          <h3 class="text-base font-extrabold text-white">Personalize Website</h3>
+        </div>
+        <button id="close-customize-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="customize-form" class="p-6 space-y-4 overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-friend-name" class="block text-xs font-bold text-slate-300 mb-1.5">Dost ka Naam</label>
+            <input id="input-friend-name" type="text" maxlength="32" placeholder="e.g. Rahul, Aman..." class="form-input w-full" />
+          </div>
+          <div>
+            <label for="input-sender-name" class="block text-xs font-bold text-slate-300 mb-1.5">Tumhara Naam</label>
+            <input id="input-sender-name" type="text" maxlength="32" placeholder="e.g. Raj" class="form-input w-full" />
+          </div>
+        </div>
+
+        <div>
+          <label for="input-gift-prize" class="block text-xs font-bold text-slate-300 mb-1.5">Scratch Card Gift / Treat</label>
+          <input id="input-gift-prize" type="text" maxlength="80" placeholder="e.g. 1 Free Pizza Treat On Me!" class="form-input w-full" />
+        </div>
+
+        <div>
+          <label for="input-custom-msg" class="block text-xs font-bold text-slate-300 mb-1.5">Birthday Message</label>
+          <textarea id="input-custom-msg" rows="4" maxlength="500" class="form-input w-full resize-none"></textarea>
+        </div>
+
+        <div>
+          <span class="block text-xs font-bold text-slate-300 mb-2">Color Theme</span>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-theme-pick="theme-gold" class="theme-chip active cursor-pointer">
+              <span class="w-3.5 h-3.5 rounded-full bg-amber-400"></span>
+              <span>Gold Night</span>
+            </button>
+            <button type="button" data-theme-pick="theme-cyber" class="theme-chip cursor-pointer">
+              <span class="w-3.5 h-3.5 rounded-full bg-cyan-400"></span>
+              <span>Neon Cyber</span>
+            </button>
+            <button type="button" data-theme-pick="theme-sunset" class="theme-chip cursor-pointer">
+              <span class="w-3.5 h-3.5 rounded-full bg-rose-400"></span>
+              <span>Royal Rose</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10">
+          <button id="reset-defaults-btn" type="button" class="text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">
+            Reset Defaults
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="modal-copy-link-btn" type="button" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer">
+              Copy Link
+            </button>
+            <button type="submit" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900/95 border border-white/15 text-white text-xs sm:text-sm font-semibold shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+    Copied!
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
